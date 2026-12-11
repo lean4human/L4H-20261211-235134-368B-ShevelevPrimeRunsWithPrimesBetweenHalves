@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235134-368B-ShevelevPrimeRunsWithPrimesBetweenHalves",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $m$, there is an index $k\\ge 0$ such that among the $m+1$ consecutive primes $p_k,p_{k+1},\\ldots,p_{k+m}$, every open interval\n$$\n\\left(\\frac{p_i}{2},\\frac{p_{i+1}}{2}\\right),\\qquad k\\le i<k+m,\n$$\ncontains a prime.",
+          "title": "Arbitrarily long prime runs with primes between consecutive halves",
+          "value": "The conjecture asks how long a run of consecutive primes can be when the open interval between the halves of every adjacent pair contains a prime. It asserts that the run lengths are unbounded."
+        },
+        "zh": {
+          "statement": "对于每个正整数 $m$，都存在下标 $k\\ge 0$，使这 $m+1$ 个连续素数 $p_k,p_{k+1},\\ldots,p_{k+m}$ 所确定的每个开区间\n$$\n\\left(\\frac{p_i}{2},\\frac{p_{i+1}}{2}\\right),\\qquad k\\le i<k+m,\n$$\n都含有一个素数。",
+          "title": "相邻素数的半值之间均含素数的任意长连续素数串",
+          "value": "该猜想断言，若要求每对相邻素数的半值之间的开区间都含有素数，满足这一要求的连续素数串仍可任意长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Shevelev"
+        ],
+        "locator": "Section Eleven, Conjecture Thirty-Nine, printed page Fourteen",
+        "path": "README.md",
+        "prior_credit": "Vladimir Shevelev posed the conjecture. He established its equivalence to the unboundedness of runs of consecutive isolated primes in Proposition Twenty-Three of the same article.",
+        "revision": "619be36e57a544d53d68db8b900797c8cc9e5039",
+        "sha256": "9e6fcb6bdaae4e9e0884134df8886248cea6a1267180e545a9b92e5d01d1ca55"
+      },
+      "state": "preparing",
+      "target_digest": "e1bf523dd229a8fce67b64286c38ea336fb0733d8a567c5f599bd15103a7a5eb"
+    }
+  }
 }
