@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_0=2,p_1=3,p_2=5,\\ldots$ be the sequence of all primes in increasing order.",
+      "id": "ordered-prime-sequence",
+      "lean_fragment": "      Nat.nth Nat.Prime (k + i) < 2 * q ∧\n      2 * q < Nat.nth Nat.Prime (k + i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $m$, there is an index $k\\ge 0$ such that among the $m+1$ consecutive primes $p_k,p_{k+1},\\ldots,p_{k+m}$",
+      "id": "arbitrary-run-length",
+      "lean_fragment": "∀ m : ℕ, 1 ≤ m → ∃ k : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $m$, there is an index $k\\ge 0$ such that among the $m+1$ consecutive primes $p_k,p_{k+1},\\ldots,p_{k+m}$, every open interval\n$$\n\\left(\\frac{p_i}{2},\\frac{p_{i+1}}{2}\\right),\\qquad k\\le i<k+m,\n$$\ncontains a prime.",
+      "id": "all-adjacent-pairs",
+      "lean_fragment": "  ∀ m : ℕ, 1 ≤ m → ∃ k : ℕ, ∀ i : ℕ, i < m →\n    ∃ q : ℕ, q.Prime ∧\n      Nat.nth Nat.Prime (k + i) < 2 * q ∧\n      2 * q < Nat.nth Nat.Prime (k + i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every open interval\n$$\n\\left(\\frac{p_i}{2},\\frac{p_{i+1}}{2}\\right),\\qquad k\\le i<k+m,\n$$\ncontains a prime.",
+      "id": "prime-in-strict-half-interval",
+      "lean_fragment": "    ∃ q : ℕ, q.Prime ∧\n      Nat.nth Nat.Prime (k + i) < 2 * q ∧\n      2 * q < Nat.nth Nat.Prime (k + i + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-619be36e57a544d53d68db8b900797c8cc9e5039",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conjecture using the increasing sequence of all primes. It doubles the prime chosen for each adjacent pair so that strict comparisons with the original endpoints preserve the open interval.",
+      "credit": "Vladimir Shevelev posed Conjecture Thirty-Nine in Section Eleven of his journal article. In Proposition Twenty-Three he proved that it is equivalent to the unboundedness of the lengths of consecutive isolated-prime runs.",
+      "motivation": "Shevelev classified primes using conditions on intervals between halves of neighboring primes. His conjecture asks whether every neighboring pair in a run of arbitrarily large length can have a prime between its halves.",
+      "statement": "For every positive integer $m$, there is an index $k\\ge 0$ such that among the $m+1$ consecutive primes $p_k,p_{k+1},\\ldots,p_{k+m}$, every open interval\n$$\n\\left(\\frac{p_i}{2},\\frac{p_{i+1}}{2}\\right),\\qquad k\\le i<k+m,\n$$\ncontains a prime.",
+      "title": "Arbitrarily long prime runs with primes between consecutive halves"
+    },
+    "zh": {
+      "contribution": "冻结命题采用全体素数的递增序列，对每个正整数指定的相邻对数，要求给出一段连续素数。将每对的见证素数倍增后与原端点作严格比较，精确保留开区间。",
+      "credit": "弗拉基米尔·舍韦列夫在期刊原文第十一节提出猜想三十九，并在命题二十三中证明，该猜想等价于连续孤立素数串的长度无上界。",
+      "motivation": "舍韦列夫依据相邻素数的半值之间是否含有素数来研究素数分类，并由此提出能否找到任意长的连续素数串，使串中每对相邻素数都满足这个条件。",
+      "statement": "对于每个正整数 $m$，都存在下标 $k\\ge 0$，使这 $m+1$ 个连续素数 $p_k,p_{k+1},\\ldots,p_{k+m}$ 所确定的每个开区间\n$$\n\\left(\\frac{p_i}{2},\\frac{p_{i+1}}{2}\\right),\\qquad k\\le i<k+m,\n$$\n都含有一个素数。",
+      "title": "相邻素数的半值之间均含素数的任意长连续素数串"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235134-368B-ShevelevPrimeRunsWithPrimesBetweenHalves",
+  "review_scope": {
+    "boundary_cases": "The smallest pair count gives a block of two primes and one pair. The first prime is indexed by zero. The last local pair joins the last two entries in the block, and both interval endpoints are excluded.",
+    "correspondence": {
+      "conclusion": "For each positive number of pairs there is a block with that many adjacent pairs. Each pair admits its own natural prime witness strictly between the exact halves of the endpoints.",
+      "correspondence": "An arbitrarily long block can be truncated to any prescribed positive number of pairs. Conversely, blocks for every such number have unbounded lengths. Translating the local offset to the absolute index and multiplying the interval bounds by two preserves the condition.",
+      "definitions": "The paper indexes the increasing sequence of all primes from one. The frozen statement and the Lean enumeration assign index zero to the prime two. A run is a contiguous block of this enumeration.",
+      "hypotheses": "The requested number of adjacent pairs is a positive integer. The start is a natural index, and the universal condition ranges over the pairs within that one block.",
+      "reviewer": "site-review-T2wq5PyH7az_9t-pdPeqQCc-r8a4so2OtOjbpZKoVw8",
+      "scope": "The target covers the whole numbered conjecture. Proposition Twenty-Three gives an equivalent isolated-prime formulation. Conjecture Forty concerns separation between Ramanujan and Labos primes at the same index.",
+      "source_statement": "The journal presents Conjecture Thirty-Nine in Section Eleven on printed page fourteen. It asserts the existence of arbitrarily long sequences of consecutive primes with a prime strictly between the halves of every adjacent pair."
+    },
+    "dependencies": "The Lean target imports Mathlib and uses natural primality, the increasing enumeration of natural primes, and natural arithmetic and order. The isolated-prime classification provides the equivalent presentation in the paper.",
+    "domains": "The pair count, start, local pair offset and prime witness range over natural numbers. The exact half endpoints are expressed in Lean by comparing the original endpoints with doubled witnesses.",
+    "nonvacuity": "Every allowed pair count has at least the first pair to check. The adjacent primes three and five admit the prime two between their halves. The conjecture requires qualifying blocks at every positive pair count.",
+    "preparer": "site-publication-619be36e57a544d53d68db8b900797c8cc9e5039",
+    "reviewer": "site-review-T2wq5PyH7az_9t-pdPeqQCc-r8a4so2OtOjbpZKoVw8",
+    "source_sha256": "9e6fcb6bdaae4e9e0884134df8886248cea6a1267180e545a9b92e5d01d1ca55",
+    "target_digest": "e1bf523dd229a8fce67b64286c38ea336fb0733d8a567c5f599bd15103a7a5eb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Shevelev"
+    ],
+    "locator": "Section Eleven, Conjecture Thirty-Nine, printed page Fourteen",
+    "path": "README.md",
+    "prior_credit": "Vladimir Shevelev posed the conjecture. He established its equivalence to the unboundedness of runs of consecutive isolated primes in Proposition Twenty-Three of the same article.",
+    "revision": "619be36e57a544d53d68db8b900797c8cc9e5039",
+    "sha256": "9e6fcb6bdaae4e9e0884134df8886248cea6a1267180e545a9b92e5d01d1ca55"
+  },
+  "source_digest": "9e6fcb6bdaae4e9e0884134df8886248cea6a1267180e545a9b92e5d01d1ca55",
+  "sources": {
+    "README.md": {
+      "sha256": "9e6fcb6bdaae4e9e0884134df8886248cea6a1267180e545a9b92e5d01d1ca55"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m → ∃ k : ℕ, ∀ i : ℕ, i < m →\n    ∃ q : ℕ, q.Prime ∧\n      Nat.nth Nat.Prime (k + i) < 2 * q ∧\n      2 * q < Nat.nth Nat.Prime (k + i + 1)\n",
+    "state": "preparing",
+    "target_digest": "e1bf523dd229a8fce67b64286c38ea336fb0733d8a567c5f599bd15103a7a5eb"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first rank in the paper corresponds to Lean index zero, so the first three entries are two, three and five in both notations.",
+      "clause": "ordered-prime-sequence",
+      "conclusion": "Evaluating the same enumeration at consecutive indices makes both interval endpoints come from consecutive primes in the full sequence.",
+      "definitions": "Nat.nth applied to Nat.Prime enumerates all natural primes in ascending order, with two at index zero. The paper denotes a prime by its rank in that same order.",
+      "dependencies": "The target uses the Mathlib natural prime predicate and its increasing enumeration through Nat.nth.",
+      "hypotheses": "The enumeration uses natural indices. The start is a natural number and the offset ranges over positions that have a successor in the block.",
+      "nonvacuity": "Infinitude of primes ensures that every natural index denotes a prime. Each positive pair count therefore yields genuine prime endpoints.",
+      "quantifiers": "After choosing the block start and the local offset, the two endpoints are determined by their indices in one global sequence.",
+      "scope_and_credit": "The paper introduces the ordered prime notation in the introduction. The zero-based indexing is used in the frozen statement and Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least permitted pair count is one, which requires two consecutive primes. A singleton imposes no adjacent-pair condition and is unnecessary for the unboundedness claim.",
+      "clause": "arbitrary-run-length",
+      "conclusion": "Taking prefixes of arbitrarily long qualifying blocks yields each requested length. Conversely, the availability of every requested length makes the set of qualifying lengths unbounded.",
+      "definitions": "A block has one more prime than adjacent pairs and starts at the chosen index in the increasing enumeration.",
+      "dependencies": "The equivalence uses contiguity of prefixes and preservation of the interval condition on each retained pair.",
+      "hypotheses": "A pair count of at least one ranges over all positive natural numbers and gives a block with at least two entries.",
+      "nonvacuity": "Each requested block has an actual pair to check, and the start is chosen once for the whole block at that length.",
+      "quantifiers": "For every positive natural pair count, the proposition requires a start index. The start can depend on the requested pair count.",
+      "scope_and_credit": "The universal demand for arbitrarily long runs comes from Shevelev’s Conjecture Thirty-Nine, on printed page fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset zero checks the first pair. The last permitted offset checks the last two entries. The successor of the next offset would lie outside the run.",
+      "clause": "all-adjacent-pairs",
+      "conclusion": "The two consecutive indexed primes are used at each offset, covering precisely the adjacent pairs in the block.",
+      "definitions": "Adding the offset to the start gives the absolute index printed in the statement. Its successor gives the right endpoint prime.",
+      "dependencies": "This follows from addition and order on natural indices and from the same prime enumeration being used at both positions.",
+      "hypotheses": "The offset is a natural number strictly below the pair count, matching the manuscript range from the start through the index before the last entry.",
+      "nonvacuity": "A positive pair count includes offset zero, so every requested block must meet a genuine prime-witness obligation.",
+      "quantifiers": "The universal offset follows the existential start, and the existential prime follows the offset. Each pair in the chosen run permits a separate witness.",
+      "scope_and_credit": "Shevelev explicitly requires the interval condition for every index from the starting index through the predecessor of the final prime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both inequalities exclude equality, including when an endpoint is an integer. The prime two is allowed where it lies strictly inside the interval.",
+      "clause": "prime-in-strict-half-interval",
+      "conclusion": "The conjunction places the prime witness strictly above the lower half and strictly below the upper half, as required by the conjecture.",
+      "definitions": "The open interval between exact halves is expressed through two strict comparisons of the doubled witness with the original consecutive primes.",
+      "dependencies": "Order under multiplication by positive two gives the correspondence to exact half values. Natural multiplication expresses the scaled comparison directly.",
+      "hypotheses": "The endpoints are consecutive members of the increasing prime sequence. Multiplication by positive two preserves the direction of each inequality.",
+      "nonvacuity": "The witness must be prime and satisfy both bounds simultaneously. For neighboring primes three and five, doubling the witness two gives four strictly between them.",
+      "quantifiers": "At each permitted offset, there exists a natural prime witness. Both comparisons in the conjunction use that same witness.",
+      "scope_and_credit": "The interval requirement comes from Shevelev’s Conjecture Thirty-Nine. His Proposition Twenty-Three proves its equivalence at unbounded lengths to the isolated-prime run formulation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "95203f094227170e244d74b04d0825c021d7856ea78ddb90308c03968c61a2ac",
+  "repository": "lean4human/L4H-20261211-235134-368B-ShevelevPrimeRunsWithPrimesBetweenHalves",
+  "reviewer_operation": "site-review-T2wq5PyH7az_9t-pdPeqQCc-r8a4so2OtOjbpZKoVw8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal places the full assertion in Conjecture Thirty-Nine. The clause anchors account for the ordered sequence of primes, the unbounded length, every adjacent pair in each selected block and the prime witness inside each exact open half interval. Shifting the prime ranks preserves adjacency. Taking prefixes relates arbitrary length to every prescribed positive pair count in both directions. Doubling the witness preserves strictness and the interval direction. Proposition Twenty-Three gives an equivalent claim about isolated-prime runs. Conjecture Forty is a separate statement about Ramanujan and Labos primes.",
+  "source_digest": "9e6fcb6bdaae4e9e0884134df8886248cea6a1267180e545a9b92e5d01d1ca55",
+  "target_id": "proposition"
+}
