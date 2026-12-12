@@ -24,6 +24,30 @@
           "value": "该猜想断言，若要求每对相邻素数的半值之间的开区间都含有素数，满足这一要求的连续素数串仍可任意长。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest pair count gives a block of two primes and one pair. The first prime is indexed by zero. The last local pair joins the last two entries in the block, and both interval endpoints are excluded.",
+        "correspondence": {
+          "conclusion": "For each positive number of pairs there is a block with that many adjacent pairs. Each pair admits its own natural prime witness strictly between the exact halves of the endpoints.",
+          "correspondence": "An arbitrarily long block can be truncated to any prescribed positive number of pairs. Conversely, blocks for every such number have unbounded lengths. Translating the local offset to the absolute index and multiplying the interval bounds by two preserves the condition.",
+          "definitions": "The paper indexes the increasing sequence of all primes from one. The frozen statement and the Lean enumeration assign index zero to the prime two. A run is a contiguous block of this enumeration.",
+          "hypotheses": "The requested number of adjacent pairs is a positive integer. The start is a natural index, and the universal condition ranges over the pairs within that one block.",
+          "reviewer": "site-review-T2wq5PyH7az_9t-pdPeqQCc-r8a4so2OtOjbpZKoVw8",
+          "scope": "The target covers the whole numbered conjecture. Proposition Twenty-Three gives an equivalent isolated-prime formulation. Conjecture Forty concerns separation between Ramanujan and Labos primes at the same index.",
+          "source_statement": "The journal presents Conjecture Thirty-Nine in Section Eleven on printed page fourteen. It asserts the existence of arbitrarily long sequences of consecutive primes with a prime strictly between the halves of every adjacent pair."
+        },
+        "dependencies": "The Lean target imports Mathlib and uses natural primality, the increasing enumeration of natural primes, and natural arithmetic and order. The isolated-prime classification provides the equivalent presentation in the paper.",
+        "domains": "The pair count, start, local pair offset and prime witness range over natural numbers. The exact half endpoints are expressed in Lean by comparing the original endpoints with doubled witnesses.",
+        "evidence": {
+          "audit_sha256": "7d144bfe591a396b38e692e31b0b462dbbf86e868b7a193c5f8b985e84a45160",
+          "owner_pull_request": 1,
+          "proposal_sha256": "95203f094227170e244d74b04d0825c021d7856ea78ddb90308c03968c61a2ac"
+        },
+        "nonvacuity": "Every allowed pair count has at least the first pair to check. The adjacent primes three and five admit the prime two between their halves. The conjecture requires qualifying blocks at every positive pair count.",
+        "preparer": "site-publication-619be36e57a544d53d68db8b900797c8cc9e5039",
+        "reviewer": "site-review-T2wq5PyH7az_9t-pdPeqQCc-r8a4so2OtOjbpZKoVw8",
+        "source_sha256": "9e6fcb6bdaae4e9e0884134df8886248cea6a1267180e545a9b92e5d01d1ca55",
+        "target_digest": "e1bf523dd229a8fce67b64286c38ea336fb0733d8a567c5f599bd15103a7a5eb"
+      },
       "source": {
         "authors": [
           "Vladimir Shevelev"
@@ -34,7 +58,7 @@
         "revision": "619be36e57a544d53d68db8b900797c8cc9e5039",
         "sha256": "9e6fcb6bdaae4e9e0884134df8886248cea6a1267180e545a9b92e5d01d1ca55"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1bf523dd229a8fce67b64286c38ea336fb0733d8a567c5f599bd15103a7a5eb"
     }
   }
